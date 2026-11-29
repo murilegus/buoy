@@ -197,6 +197,16 @@ export function latestOf(text) {
 }
 
 /**
+ * @param {*} status  the HTTP status GitHub answered with
+ * @returns {boolean} the answer counts as asked today: any status but a rate limit (403, 429 —
+ *   60 an hour per address without a token, often spent behind a shared VPN exit), which leaves
+ *   the next enable to ask again (Ethan, 2026-11-29)
+ */
+export function countsAsAsked(status) {
+    return Number.isInteger(status) && status > 0 && status !== 403 && status !== 429;
+}
+
+/**
  * @param {number} now  seconds since the epoch
  * @param {number} checkedAt  `greeting-update-checked`
  * @returns {boolean} a day has passed since GitHub was asked, or the clock went back

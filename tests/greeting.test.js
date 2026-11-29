@@ -1,5 +1,5 @@
 // Run: gjs -m tests/greeting.test.js   (pure: the first run, What's new, their lines)
-import adapter, {SHOW_MS, MAX_NOTES, MORE, INTRO, caseOf, noteFor, linesOf, buSize, releaseLabel, shortcutText, LATEST_URL, RELEASES, UPDATE_COMMAND, CHECK_EVERY, MARKER, COPY, NOTES, versionName, newer, latestOf, due, updateOf} from '../src/buoy@murilegus/lib/modules/greeting/adapter.js';
+import adapter, {SHOW_MS, MAX_NOTES, MORE, INTRO, caseOf, noteFor, linesOf, buSize, releaseLabel, shortcutText, LATEST_URL, RELEASES, UPDATE_COMMAND, CHECK_EVERY, MARKER, COPY, NOTES, versionName, newer, latestOf, due, countsAsAsked, updateOf} from '../src/buoy@murilegus/lib/modules/greeting/adapter.js';
 import notes from '../src/buoy@murilegus/lib/modules/greeting/notes.js';
 import {planExpanded, typedLine, typedSplit, typingMs, TYPE_MS, MAX_LINES} from '../src/buoy@murilegus/lib/kit/model/presentation.js';
 import {validate, tierOf, PRIORITY} from '../src/buoy@murilegus/lib/kit/model/activity.js';
@@ -129,6 +129,9 @@ eq([due(1000, 0), due(100000, 100000 - 86400), due(100000, 100000 - 86401)], [tr
 eq([due(100000, 100000 - 86399), due(100000, 99999)], [false, false], 'asked within the day: not due');
 eq(due(100000, 200000), true, 'the clock went back: due again, never stuck');
 eq([due(NaN, 0), due(1000, undefined)], [false, false], 'no clock or no key: not due');
+eq([200, 404, 500].map(countsAsAsked), [true, true, true], 'an answer counts as asked today: found, none, a server error');
+eq([403, 429].map(countsAsAsked), [false, false], 'a rate limit does not count: the next enable asks again');
+eq([0, undefined, null, '200', 200.5].map(countsAsAsked), [false, false, false, false, false], 'no status or not a number: not asked');
 
 const st = {shell: false, latest: null, running: '0.1.1', version: 2, told: ''};
 eq(updateOf({...st, latest: '0.2'}), {from: 'github', name: '0.2', key: '0.2'}, 'GitHub has a later release');
