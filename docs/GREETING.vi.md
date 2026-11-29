@@ -300,8 +300,9 @@ Greeting) tắt nó đi.
   extension; chỉ khi đó mới hỏi GitHub. Một bản cập nhật từ EGO thay cả thư mục, nên dấu này mất.
 - **Khi nào.** Một lần `enable` không có lần chạy đầu hay What's new, sau khi Shell khởi động xong:
   `hasUpdate` trước; không thì, nếu có dấu, hỏi GitHub nhiều nhất mỗi ngày một lần
-  (`greeting-update-checked`, epoch s; câu trả lời nào cũng tính, không có → hỏi lại ở lần enable
-  sau). Không poll, không timer (luật 8).
+  (`greeting-update-checked`, epoch s; câu trả lời nào cũng tính trừ khi hết hạn mức, 403 hay 429 —
+  GitHub cho 60 lần mỗi giờ mỗi địa chỉ, sau một VPN dùng chung hay đã hết; không có hay hết hạn
+  mức → hỏi lại ở lần enable sau, Ethan 2026-11-29). Không poll, không timer (luật 8).
 - **Gửi đi**: request trần, user agent "Buoy". Buoy không bao giờ tự cập nhật (luật 7).
 - **Đọc**: chỉ tag, dưới dạng version-name (một đến bốn số, `adapter.js` `versionName`); cái gì
   khác thì bỏ. Địa chỉ ghi chú được dựng từ nó, không bao giờ lấy từ mạng.

@@ -293,7 +293,8 @@ read through the kit's shared weather helpers (`kit/model/weather.js`, pure; She
   GitHub is asked only then. An EGO update replaces the folder, so the mark goes.
 - **When.** An `enable` with no first run or What's new, after Shell's startup: `hasUpdate`
   first; else, with the mark, GitHub at most daily (`greeting-update-checked`, epoch s; any
-  answer counts, none → ask next enable). No polling, no timer (rule 8).
+  answer counts but a rate limit, 403 or 429 — GitHub allows 60 an hour per address, often spent
+  behind a shared VPN; none or a rate limit → ask next enable, Ethan 2026-11-29). No polling, no timer (rule 8).
 - **Sent**: the bare request, user agent "Buoy". Buoy never updates itself (rule 7).
 - **Read**: only the tag, as a version-name (one to four numbers, `adapter.js` `versionName`);
   anything else is dropped. The notes' address is built from it, never taken from the network.

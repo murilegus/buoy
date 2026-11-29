@@ -12,7 +12,7 @@ import {Source} from '../../kit/services/source.js';
 import {readText} from '../../kit/services/files.js';
 import {WeatherFeed} from '../../kit/services/weather.js';
 import {regionOf, specialDay} from './holidays.js';
-import {caseOf, noteFor, updateOf, latestOf, due, versionName, LATEST_URL, RELEASES, UPDATE_COMMAND, MARKER, LONG_DAY_S, WEATHER_WAIT_MS, momentOf, nameOf} from './adapter.js';
+import {caseOf, noteFor, updateOf, latestOf, due, countsAsAsked, versionName, LATEST_URL, RELEASES, UPDATE_COMMAND, MARKER, LONG_DAY_S, WEATHER_WAIT_MS, momentOf, nameOf} from './adapter.js';
 import notes from './notes.js';
 
 const KIND = 'greeting';
@@ -47,8 +47,9 @@ const TIMEOUT = 15;     // s, the one request
  *   request of Buoy's.
  * - From install.sh (it leaves MARKER in the folder; an update from EGO replaces the
  *   folder, so the mark goes with it): one GET of GitHub's latest release, at most once a
- *   day (`greeting-update-checked`), at enable only — nothing polled. The answer is read
- *   as a version-name or dropped (adapter.js latestOf).
+ *   day (`greeting-update-checked`; a rate limit does not count, adapter.js countsAsAsked),
+ *   at enable only — nothing polled. The answer is read as a version-name or dropped
+ *   (adapter.js latestOf).
  * - Bu says it once per release (`greeting-update-told`), when the island is seen.
  *
  * Start, Wake, Welcome back, Leaving (GREETING.md §1–§6, FEATURES M4 "Greeting" part 1):
@@ -456,7 +457,7 @@ export class GreetingSource extends Source {
             let answered = false;
             try {
                 const bytes = session.send_and_read_finish(res);
-                answered = true;
+                answered = countsAsAsked(message.get_status());
                 if (message.get_status() === Soup.Status.OK)
                     latest = latestOf(new TextDecoder().decode(bytes.get_data() ?? new Uint8Array()));
             } catch (e) {
@@ -468,7 +469,7 @@ export class GreetingSource extends Source {
             done();
             if (cancellable.is_cancelled() || !this._settings)
                 return;
-            // an answer of any kind counts as asked today; offline, the next enable asks again
+            // an answer counts as asked today; offline or rate-limited, the next enable asks again
             if (answered)
                 this._settings.set_int64('greeting-update-checked', Math.floor(GLib.get_real_time() / 1e6));
             if (latest)
