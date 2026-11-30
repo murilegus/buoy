@@ -15,25 +15,25 @@ export const TTL = 3000;
 const PANEL = 'gnome-bluetooth-panel.desktop';
 
 export default {
-    bluetooth(ev) {
-        if (ev?.what !== 'connected' && ev?.what !== 'disconnected')
+    bluetooth(event) {
+        if (event?.what !== 'connected' && event?.what !== 'disconnected')
             return null;
-        const name = typeof ev.name === 'string' && ev.name.trim() ? ev.name.trim() : 'Bluetooth device';
-        const on = ev.what === 'connected';
+        const name = typeof event.name === 'string' && event.name.trim() ? event.name.trim() : 'Bluetooth device';
+        const connected = event.what === 'connected';
         // a phone tells its battery in steps of 20 % (model/bluetooth.js bluetoothBattery) or not at
         // all: its name only then (GSConnect brings it)
-        const b = on ? batteryOf(ev.battery) : null;
+        const battery = connected ? batteryOf(event.battery) : null;
         return {
-            leading: kindIcon(ev.kind),
-            text: on ? name : `Disconnected ${name}`,
-            trailing: b ? {battery: b.value, ...b.label ? {label: b.label} : {}} : null,
+            leading: kindIcon(event.kind),
+            text: connected ? name : `Disconnected ${name}`,
+            trailing: battery ? {battery: battery.value, ...battery.label ? {label: battery.label} : {}} : null,
             sizeHint: 'wide',
             ttl: TTL,
             priority: PRIORITY.device,
             compact: null,
             expanded: null,
-            attributes: {what: ev.what, kind: typeof ev.kind === 'string' ? ev.kind : 'other'},
-            onPress: typeof ev.open === 'function' ? () => ev.open(PANEL) : null,
+            attributes: {what: event.what, kind: typeof event.kind === 'string' ? event.kind : 'other'},
+            onPress: typeof event.open === 'function' ? () => event.open(PANEL) : null,
         };
     },
 };

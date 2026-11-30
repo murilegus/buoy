@@ -7,7 +7,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {WindowCorners} from './corners.js';
 import {applyGnomeDefaults, reworkPanel, setClusterBackground, setContrast, setLeftEmpty} from './panel.js';
-import {GNOME_CLOCK, GNOME_DOCK, GNOME_WEATHER, lingerMs} from './lib/kit/model/settings.js';
+import {GNOME_CLOCK, GNOME_DOCK, GNOME_WEATHER, lingerMs} from './lib/kit/settings.js';
 import {Island} from './lib/kit/ui/island.js';
 import {IdleContent} from './lib/kit/services/idle.js';
 import {forgetStarts, setMascotRest} from './lib/kit/ui/present/motion.js';
