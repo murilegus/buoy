@@ -44,4 +44,11 @@ export default /** @type {ReadonlyArray<Readonly<Note>>} */ (Object.freeze([
         ],
         fixed: [],
     }),
+    Object.freeze({
+        version: 4, name: '0.2.1', date: '2026-11-30', added: [],
+        fixed: [
+            'A newer version is heard of even when GitHub is busy, as behind a VPN',
+            'Tidied for the review on extensions.gnome.org',
+        ],
+    }),
 ]));
