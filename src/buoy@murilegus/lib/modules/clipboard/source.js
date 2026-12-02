@@ -48,9 +48,9 @@ const encode = text => new GLib.Bytes(new TextEncoder().encode(text));
  * - Buoy's own sets (a row put back, a paste, an app's content restored) are known by a flag
  *   around St.Clipboard.set_*: st-clipboard.c st_clipboard_set_content calls
  *   meta_selection_set_owner, which emits `owner-changed` before it returns.
- * - Keep after an app closes: when the app that owned the clipboard goes, mutter unsets it
- *   (wayland/meta-wayland-data-device.c unset_selection_source → owner-changed with no owner);
- *   the entry that was on it is set again (Klipper, GPaste do the same).
+ * - Nothing to do when the app that owned the clipboard closes: mutter keeps its plain text or
+ *   image itself (core/meta-clipboard-manager.c owner_changed_cb, "Old owner is gone, time to
+ *   take over"); seen in the test Shell, 2026-12-02.
  * - Paste: the entry is set as the clipboard, the island closes, and Shift+Insert (or
  *   Ctrl+Shift+Insert where the input says it is a terminal) is pressed on a virtual keyboard
  *   (Clutter seat create_virtual_device), as Clipboard Indicator (keyboard.js). One type per
@@ -124,10 +124,8 @@ export class ClipboardSource extends Source {
     _changed(type, owner) {
         if (type !== Meta.SelectionType.SELECTION_CLIPBOARD || this._self || !this._settings)
             return;
-        if (!owner) {
-            this._keepOnClose();
+        if (!owner)
             return;
-        }
         const serial = ++this._serial;
         store.current = null;          // whatever it is, it is not one of ours until kept
         if (!this._on() || this._settings.get_boolean('clipboard-paused'))
@@ -181,10 +179,13 @@ export class ClipboardSource extends Source {
                 const size = bytes?.get_size() ?? 0;
                 if (!size || size > MAX_IMAGE)
                     return;
-                const head = GLib.Bytes.new_from_bytes(bytes, 0, Math.min(size, 32)).get_data() ?? new Uint8Array();
-                const dims = pngSize(head) ?? {width: 0, height: 0};
-                const digest = GLib.compute_checksum_for_bytes(GLib.ChecksumType.SHA256, bytes);
-                keep({...base, kind: 'image', text: '', image: {...dims, size, mime, digest}, data: bytes});
+                // the callback's bytes are St's, gone after it returns (st-clipboard.c
+                // transfer_bytes_cb unrefs them): a copy of our own is kept
+                const raw = bytes.get_data() ?? new Uint8Array();
+                const data = new GLib.Bytes(raw);
+                const dims = pngSize(raw.subarray(0, 32)) ?? {width: 0, height: 0};
+                const digest = GLib.compute_checksum_for_bytes(GLib.ChecksumType.SHA256, data);
+                keep({...base, kind: 'image', text: '', image: {...dims, size, mime, digest}, data});
             });
         }
     }
@@ -194,15 +195,6 @@ export class ClipboardSource extends Source {
         store.current = keyOf(e);
         this._saved();
         store.changed();
-    }
-
-    // the app that owned the clipboard went: what it held comes back
-    _keepOnClose() {
-        if (!this._on() || !this._settings.get_boolean('clipboard-keep-on-close') || !store.current)
-            return;
-        const e = store.list.find(x => keyOf(x) === store.current);
-        if (e)
-            this._put(e);
     }
 
     _size() {

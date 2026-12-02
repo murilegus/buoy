@@ -311,7 +311,7 @@
     <key name="modules-clipboard" type="b">
       <default>true</default>
       <summary>Clipboard</summary>
-      <description>The Clipboard tab, in the strip's slot unless another is chosen.</description>
+      <description>What you copied, to search, pin and paste again; in the strip's slot unless another is chosen.</description>
     </key>
     <key name="clipboard-history" type="b">
       <default>true</default>
@@ -349,11 +349,6 @@
       <default>'pinned'</default>
       <summary>Save to disk</summary>
       <description>In ~/.cache/buoy/clipboard, so items stay after you log out.</description>
-    </key>
-    <key name="clipboard-keep-on-close" type="b">
-      <default>true</default>
-      <summary>Keep after an app closes</summary>
-      <description>GNOME empties the clipboard when the app you copied from closes; Buoy puts it back.</description>
     </key>
     <key name="clipboard-restore-after-paste" type="b">
       <default>false</default>

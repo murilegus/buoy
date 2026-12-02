@@ -625,11 +625,18 @@ Each item below is decided in full on its design page; here, what it is and wher
    ~/.bashrc, from prefs; files in `$XDG_RUNTIME_DIR` read only when the notification comes).
 7. **privacy / recording** — the dots, recording and sharing, "In a call" (§2a-ii).
 8. **several pills** — §2c.
-9. **clipboard** — the copied feedback (§2e) and, with `clipboard-history`, the Clipboard tab (M5):
-   text, links, colours, images (`St.Clipboard.get_content`); search, pin, delete, clear, 1–9 to
-   paste; a row sets the clipboard, closes the island and pastes (Ctrl+V by Clutter's virtual
-   keyboard, Ctrl+Shift+V in terminals); skips `x-kde-passwordManagerHint`, a pause switch, excluded
-   apps, size and count caps; in memory, saved under `~/.cache/buoy/` only if chosen.
+9. **clipboard** (2026-12-02, Ethan; design/tabs "Clipboard tab": Clipboard Indicator's features) —
+   the copied feedback (§2e) and, with `clipboard-history` (on), the Clipboard tab: text (with its
+   html), links, colours, images, files; search ignoring case and marks, pins with a name, edit,
+   delete, Clear asking first (pins stay), Ctrl+1–9 to paste; Paste sets the clipboard, closes the
+   island and presses Shift+Insert (Ctrl+Shift+Insert in a terminal) on Clutter's virtual keyboard,
+   as Clipboard Indicator; Shift+Enter pastes the html (one mimetype per set: St.Clipboard); by kind
+   Open, Show in Files, Send to Phone (GSConnect), a colour as hex / rgb / hsl. Ctrl+F9 opens it,
+   Ctrl+F11/F12 step through the history with a pill, Ctrl+F8 pauses. Skips
+   `x-kde-passwordManagerHint`, excluded apps, a paused history; size, count and age caps; in memory,
+   pinned items (or all, `clipboard-save`) in `~/.cache/buoy/clipboard`; Clipboard Indicator's
+   history imported once from prefs. Keeping the clipboard when its app closes is mutter's own
+   (core/meta-clipboard-manager.c).
 10. **Sound tab** (2026-11-05, Ethan) — a standalone tab: each app playing with its own volume, and the
     output device, from `ui/status/volume.js` `getMixerControl`.
 11. **greeting** (FEATURES M4; first run and What's new are item 5) — §2d, GREETING.md.

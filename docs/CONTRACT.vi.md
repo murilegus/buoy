@@ -133,7 +133,7 @@ ActivityKit").
 
 MPRIS → media · LauncherEntry → progress · MessageTray → notification · OSD → osd ·
 UPower / Bluetooth / Gvc / GUdev / Keymap → power, device, hud · Mutter urgent → attention ·
-Selection → copied · thông báo của GSConnect → phone · D-Bus API → mọi thứ khác.
+Selection → copied, clipboard (đổi qua lại lịch sử, Ctrl+F11/F12) · thông báo của GSConnect → phone · D-Bus API → mọi thứ khác.
 
 ## 5. Luật
 

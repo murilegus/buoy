@@ -40,14 +40,18 @@ export class ClipboardTab {
         this._query = '';
         this._chosen = null;        // the chosen entry's id
         this._mode = null;          // null | 'confirm' | 'edit'
+        this._focusId = 0;          // the editor's field takes the keys (an idle)
         this.actor = new FillBox({style_class: 'buoy-clipboard', x_expand: true});
         this._left = new St.BoxLayout({
             style_class: 'buoy-clipboard-left', orientation: Clutter.Orientation.VERTICAL, y_expand: true,
         });
-        this._left.set_width(Math.round(width * 0.48));
+        // fixed widths: the right column's buttons (up to seven) must not push the list
+        const left = Math.round(width * 0.45);
+        this._left.set_width(left);
         this._right = new St.BoxLayout({
             style_class: 'buoy-clipboard-right', orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_expand: true,
         });
+        this._right.set_width(Math.max(0, width - left - 12 - 4));   // the tab's spacing and padding
         this._left.add_child(this._searchRow());
         this._scroll = new St.ScrollView({
             style_class: 'buoy-clipboard-scroll', x_expand: true, y_expand: true,
@@ -62,6 +66,7 @@ export class ClipboardTab {
     update() {}
 
     destroy() {
+        this._unfocusLater();
         this._unlisten?.();
         this._unlisten = null;
         this._close = null;
@@ -246,7 +251,15 @@ export class ClipboardTab {
 
     // --- the right column -------------------------------------------------------------------
 
+    _unfocusLater() {
+        if (this._focusId)
+            GLib.source_remove(this._focusId);
+        this._focusId = 0;
+    }
+
     _renderRight() {
+        this._unfocusLater();
+        this._editing = null;
         this._right.destroy_all_children();
         if (this._mode === 'confirm') {
             this._right.add_child(this._confirm());
@@ -291,10 +304,12 @@ export class ClipboardTab {
             if (c)
                 swatch.set_style(`background-color: rgba(${c.r}, ${c.g}, ${c.b}, ${c.a});`);
             box.add_child(swatch);
-            const forms = new St.BoxLayout({style_class: 'buoy-clipboard-forms', x_expand: true});
+            // one per line: rgb() and hsl() do not fit side by side in the column
+            const forms = new St.BoxLayout({style_class: 'buoy-clipboard-forms', orientation: Clutter.Orientation.VERTICAL});
             if (c) {
                 for (const [as, text] of Object.entries(colourForms(c))) {
                     const b = this._textButton(text, () => store.actions?.copy(e.id, as), 'buoy-clipboard-form');
+                    b.x_align = Clutter.ActorAlign.START;
                     b.accessible_name = `Copy as ${as}`;
                     forms.add_child(b);
                 }
@@ -405,7 +420,10 @@ export class ClipboardTab {
         buttons.add_child(this._textButton('Cancel', () => this._setMode(null)));
         box.add_child(buttons);
         this._editing = {text, name, save};
-        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+        // the field takes the keys once it is on the stage
+        this._unfocusLater();
+        this._focusId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            this._focusId = 0;
             (text ?? name)?.clutter_text.grab_key_focus();
             return GLib.SOURCE_REMOVE;
         });

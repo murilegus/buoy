@@ -26,6 +26,7 @@ Phone tab), Plugged In (USB, displays, headphones). **Decided**
   always complete.
 - [Device](../device/index.md) — one column per group (This Computer, Wireless, Plugged In), "+N"
   when there are many.
+- Clipboard — below, "Clipboard tab".
 
 ## Event details
 
@@ -50,3 +51,37 @@ Phone tab), Plugged In (USB, displays, headphones). **Decided**
   **Decided**
 - **Colour dot**: the dot on each row of the list takes the calendar's colour (the source's `Color`
   in EDS) instead of grey. **Decided**
+
+## Clipboard tab
+
+![The Clipboard tab: a link chosen, a colour, search, paused and Clear asking first, the pill when stepping, nothing yet](images/clipboard.png)
+
+*Ethan, 2026-12-02 (M5 item "Clipboard tab"): Clipboard Indicator's features, plus four from other
+clipboard managers (plain-text paste, buttons by kind, send to phone, keep when the app closes — the
+last one GNOME already does).*
+
+- **Layout**: two columns as the Calendar tab, the left one 45 %. Left: the search field (`fill-1`,
+  radius 16) with Pause and Clear (round 32), then "Pinned" and "Recent"; each row a 24 square (its
+  kind's icon on `fill-2`, a colour's own swatch, an image's thumbnail), one line, app · how long ago
+  (`fg-muted`), a number 1–9 at the end (`fg-subtle`) for Ctrl+1…9. The chosen row `fill-2`. Right:
+  the preview (`fill-1`, radius 16), a line of facts, then Paste (the main button, `fill-inverse`) and
+  round 30 buttons: Copy, Pin/Unpin, Edit, by kind Open (a link) or Show in Files (files), Send to
+  Phone (when GSConnect has a phone), Delete. **Decided**
+- **Kinds**: text (with its html when the app offers it), link, colour (#rgb, rgb(), hsl(): three
+  buttons to copy it as hex / rgb / hsl, one under another), image (large, click for full size), files
+  (each name). **Decided**
+- **Click**: the first chooses, a click on the chosen row pastes. Paste sets the clipboard, closes the
+  island and presses Shift+Insert (Ctrl+Shift+Insert in a terminal) as Clipboard Indicator. Shift+Enter
+  pastes the html: GNOME holds one type each time Buoy sets the clipboard, so Enter pastes plain text.
+  **Decided**
+- **Keys**: ↑↓ choose · Enter pastes · Ctrl+1…9 · Ctrl+C copies without pasting · Ctrl+P pins ·
+  Ctrl+E edits · Delete · typing searches (case and accents ignored, the match in bold) · Esc steps
+  back (the edit, the question, the search) then closes. Ctrl+F9 opens the tab, Ctrl+F11/F12 step
+  through the items (a 1.5 s pill as "Copied", "3 / 24"), Ctrl+F8 pauses; changeable in prefs.
+  **Decided**
+- **Clear** asks first in the right column, pinned items stay; its button cream like the main one
+  (the palette has no red for a button). **Edit** is in the right column too: the text, and a pinned
+  item's name. **Decided**
+- **Never kept**: a password manager's secret, excluded apps, anything while paused (rows dimmed). In
+  memory; pinned items saved in `~/.cache/buoy/clipboard` (prefs: none, pinned, all). Clipboard
+  Indicator's history imported once from prefs. **Decided**

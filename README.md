@@ -216,8 +216,11 @@ so nothing shows.
 - **Album covers** are loaded from the address the music player gives, as GNOME's own media
   controls do.
 - **The clipboard**: when you copy, Buoy reads it (text, file names or an image thumbnail)
-  to show it briefly. Turn "Show what was copied" off and it only says Copied, without
-  reading. Nothing is stored.
+  to show it briefly, and keeps it in the Clipboard tab's history, in memory. Only pinned
+  items are written to disk, in `~/.cache/buoy/clipboard` ("Save to disk" changes it). A
+  password manager's secret is never read; excluded apps and a paused history keep nothing.
+  Turn "Keep a history" and "Show what was copied" off and the clipboard is not read. An
+  item goes to your phone only when you press Send to Phone (GSConnect).
 - **The network**: Buoy reads what GNOME's Quick Settings already knows (the network's name, the
   VPN's) to show it for a moment when it changes; on a shared screen, without the names.
 - **Terminal**: with Buoy's line in your shell's config, each command's exit code, start and

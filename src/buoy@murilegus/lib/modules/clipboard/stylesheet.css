@@ -13,7 +13,7 @@
 .buoy-clipboard-round:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ color: #fff; /* fg */ }
 .buoy-clipboard-round:active, .buoy-clipboard-round:checked { background-color: rgba(255, 255, 255, 0.28); /* fill-4 */ color: #fff; /* fg */ }
 .buoy-clipboard-round:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
-.buoy-clipboard-buttons .buoy-clipboard-round { background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ color: #fff; /* fg */ }
+.buoy-clipboard-buttons .buoy-clipboard-round { width: 30px; height: 30px; border-radius: 15px; background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ color: #fff; /* fg */ }
 .buoy-clipboard-buttons .buoy-clipboard-round:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ }
 .buoy-clipboard-list { spacing: 2px; padding-right: 6px; }
 .buoy-clipboard-header { padding: 6px 8px 2px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: rgba(255, 255, 255, 0.5); /* fg-subtle */ }
@@ -34,14 +34,14 @@
 .buoy-clipboard-link { color: -st-accent-color; }
 .buoy-clipboard-picture { border-radius: 8px; }
 .buoy-clipboard-picture:hover { background-color: rgba(255, 255, 255, 0.08); /* fill-1 */ }
-.buoy-clipboard-big-swatch { height: 64px; border-radius: 10px; }
-.buoy-clipboard-forms { spacing: 4px; }
+.buoy-clipboard-big-swatch { height: 40px; border-radius: 10px; }
+.buoy-clipboard-forms { spacing: 2px; }
 .buoy-clipboard-form { padding: 4px 8px; border-radius: 8px; font-size: 11px; font-feature-settings: "tnum"; color: #fff; /* fg */ background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }
 .buoy-clipboard-form:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ }
 .buoy-clipboard-form:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
 .buoy-clipboard-facts { color: rgba(255, 255, 255, 0.7); /* fg-muted */ font-size: 11px; padding: 0 2px; }
-.buoy-clipboard-buttons { spacing: 6px; }
-.buoy-clipboard-paste { height: 32px; padding: 0 22px; border-radius: 16px; font-weight: 600; color: #000; /* fg-on-inverse */ background-color: #f1efe8; /* fill-inverse */ }
+.buoy-clipboard-buttons { spacing: 4px; }
+.buoy-clipboard-paste { height: 30px; padding: 0 16px; border-radius: 16px; font-weight: 600; color: #000; /* fg-on-inverse */ background-color: #f1efe8; /* fill-inverse */ }
 .buoy-clipboard-paste:hover { background-color: #fff; /* fill-inverse-hover */ }
 .buoy-clipboard-paste:focus, .buoy-clipboard-text-button:focus, .buoy-clipboard-danger:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
 .buoy-clipboard-text-button { height: 32px; padding: 0 16px; border-radius: 16px; color: #fff; /* fg */ background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }

@@ -128,7 +128,7 @@ eq(plan.plans.find(p => p.id === 'clock').planOnly, true,
     eq([mod('copied').keys, mod('copied').standalone, Boolean(mod('copied').sample)], [['copied-show-preview'], false, true],
         'Copied: Show what was copied, a sample, no pin');
     eq([mod('clipboard').keys, mod('clipboard').standalone, mod('clipboard').sample], [['clipboard-history', 'clipboard-paused',
-        'clipboard-history-size', 'clipboard-keep', 'clipboard-save', 'clipboard-keep-on-close', 'clipboard-restore-after-paste',
+        'clipboard-history-size', 'clipboard-keep', 'clipboard-save', 'clipboard-restore-after-paste',
         'clipboard-excluded-apps', 'clipboard-keybind-open', 'clipboard-keybind-next', 'clipboard-keybind-previous',
         'clipboard-keybind-pause'], true, null],
     'Clipboard (M5): the history\'s keys, shortcuts, Pin to the strip; the import key placed apart (bookkeeping)');

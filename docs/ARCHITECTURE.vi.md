@@ -122,7 +122,7 @@ dùng (có test), rồi tới các rule vẫn phải thắng (`.buoy-media-on`, 
 |---|---|---|
 | **source module** | `kinds`, `source.js`, `adapter.js`; tuỳ chọn `tab.js`, `apps/` | media, hud, progress, agent (hỏi qua `ask` của kit), copied |
 | **idle plan** | `idle.js` (có thể đồng thời là source module: calendar) | clock, weather, calendar, mascot |
-| **standalone tab** | chỉ `tab.js`, `kinds: []`; không bao giờ surface activity | launcher; tab của một module chỉ có feedback (phản hồi cho việc bạn vừa làm) (`clipboard`, SPEC §2b) |
+| **standalone tab** | chỉ `tab.js`, `kinds: []`; không bao giờ surface activity | launcher; tab của một module chỉ có feedback (phản hồi cho việc bạn vừa làm) (`clipboard`: source giữ lịch sử, kind duy nhất `clipboard` là feedback, SPEC §2b) |
 
 Module của v0.1: `media`, `hud`, `home`, `progress`, `copied` và `clipboard` (hai công tắc,
 2026-11-07, Ethan), `input`, `agent`; stub `notification`, `timer` để tab của chúng hiện
@@ -280,6 +280,7 @@ Liệt kê cả các key dự kiến; schema chứa các key đã có. Mọi key
 | `mascot-rest-after` | i | số giây không có thao tác trước khi Bu đang chuyển động đứng yên, 10–600, mặc định 60; của kit; Island → Pill (2026-11-07) |
 | `activity-linger` | s | `5m` \| `10m` \| `20m` \| `30m`, mặc định `5m`: một activity `linger` (player đang dừng, agent đã xong hoặc đang chờ) ở lại bao lâu khi không có tin mới, và một yêu cầu cấp quyền chờ bao lâu trước khi Deny (SPEC §2, 2026-11-07, Ethan); Island → Pill |
 | `notification-replace-banners` | — | do notification (NOTIFICATIONS.md §9): banner thành pill, mặc định `true`; tắt thì dùng banner của GNOME (2026-11-07) |
+| `clipboard-history`, `-paused`, `-history-size`, `-keep`, `-save`, `-restore-after-paste`, `-excluded-apps`, `-keybind-open`, `-keybind-next`, `-keybind-previous`, `-keybind-pause`; bookkeeping `-import-now` | — | do clipboard (SPEC §6b mục 9, 2026-12-02): lịch sử bật, 50 mục, giữ đến khi xoá, mục ghim lưu xuống đĩa; Ctrl+F9 / F12 / F11 / F8 |
 | `agent-quiet-focused` | — | do agent (CODING-AGENTS.md §9): không tự mở khi terminal của phiên đang được focus, mặc định `true`. Hook đã cài hay chưa: `~/.claude/settings.json` |
 | `privacy-dot` | — | do privacy (INDICATORS "Chấm riêng tư", 2026-11-14): `pill` (mặc định) chấm, ẩn icon camera, micro, truy cập từ xa và nút quay/chia sẻ màn hình của GNOME; `system` chỉ của GNOME; `both` |
 | key theo module | — | do module khai báo |
