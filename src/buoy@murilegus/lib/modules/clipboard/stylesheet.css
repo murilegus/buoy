@@ -1,0 +1,63 @@
+/* The clipboard module's own CSS, loaded by kit/ui/styles.js while it runs (ARCHITECTURE
+ "Stylesheets"). The Clipboard tab (FEATURES M5, design/tabs "Tab Clipboard", 2026-12-02):
+ two columns as the Calendar tab, rows and buttons as its. */
+.buoy-clipboard { spacing: 12px; padding: 0 2px 4px; }
+.buoy-clipboard-left { spacing: 8px; }
+.buoy-clipboard-right { spacing: 8px; }
+.buoy-clipboard-search-row { spacing: 4px; }
+.buoy-clipboard-search { height: 32px; padding: 0 12px; border-radius: 16px; border: none; color: #fff; /* fg */ background-color: rgba(255, 255, 255, 0.08); /* fill-1 */ }
+.buoy-clipboard-search:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
+.buoy-clipboard-search StLabel.hint-text { color: rgba(255, 255, 255, 0.5); /* fg-subtle */ }
+.buoy-clipboard-search-icon { icon-size: 16px; padding-right: 8px; color: rgba(255, 255, 255, 0.7); /* fg-muted */ }
+.buoy-clipboard-round { width: 32px; height: 32px; border-radius: 16px; color: rgba(255, 255, 255, 0.7); /* fg-muted */ background-color: rgba(255, 255, 255, 0.08); /* fill-1 */ }
+.buoy-clipboard-round:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ color: #fff; /* fg */ }
+.buoy-clipboard-round:active, .buoy-clipboard-round:checked { background-color: rgba(255, 255, 255, 0.28); /* fill-4 */ color: #fff; /* fg */ }
+.buoy-clipboard-round:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
+.buoy-clipboard-buttons .buoy-clipboard-round { background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ color: #fff; /* fg */ }
+.buoy-clipboard-buttons .buoy-clipboard-round:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ }
+.buoy-clipboard-list { spacing: 2px; padding-right: 6px; }
+.buoy-clipboard-header { padding: 6px 8px 2px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: rgba(255, 255, 255, 0.5); /* fg-subtle */ }
+.buoy-clipboard-row { padding: 6px 8px; border-radius: 12px; }
+.buoy-clipboard-row:hover { background-color: rgba(255, 255, 255, 0.08); /* fill-1 */ }
+.buoy-clipboard-row:checked { background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }
+.buoy-clipboard-row:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
+.buoy-clipboard-paused { opacity: 0.45; }
+.buoy-clipboard-line { spacing: 10px; }
+.buoy-clipboard-kind { width: 24px; height: 24px; border-radius: 6px; color: rgba(255, 255, 255, 0.7); /* fg-muted */ background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }
+.buoy-clipboard-swatch { width: 24px; height: 24px; border-radius: 6px; }
+.buoy-clipboard-thumb { border-radius: 6px; }
+.buoy-clipboard-title { color: #fff; /* fg */ font-weight: 500; }
+.buoy-clipboard-sub { color: rgba(255, 255, 255, 0.7); /* fg-muted */ font-size: 11px; }
+.buoy-clipboard-number { color: rgba(255, 255, 255, 0.5); /* fg-subtle */ font-size: 11px; font-feature-settings: "tnum"; }
+.buoy-clipboard-preview { padding: 12px 14px; spacing: 10px; border-radius: 16px; background-color: rgba(255, 255, 255, 0.08); /* fill-1 */ }
+.buoy-clipboard-body { color: #fff; /* fg */ }
+.buoy-clipboard-link { color: -st-accent-color; }
+.buoy-clipboard-picture { border-radius: 8px; }
+.buoy-clipboard-picture:hover { background-color: rgba(255, 255, 255, 0.08); /* fill-1 */ }
+.buoy-clipboard-big-swatch { height: 64px; border-radius: 10px; }
+.buoy-clipboard-forms { spacing: 4px; }
+.buoy-clipboard-form { padding: 4px 8px; border-radius: 8px; font-size: 11px; font-feature-settings: "tnum"; color: #fff; /* fg */ background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }
+.buoy-clipboard-form:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ }
+.buoy-clipboard-form:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
+.buoy-clipboard-facts { color: rgba(255, 255, 255, 0.7); /* fg-muted */ font-size: 11px; padding: 0 2px; }
+.buoy-clipboard-buttons { spacing: 6px; }
+.buoy-clipboard-paste { height: 32px; padding: 0 22px; border-radius: 16px; font-weight: 600; color: #000; /* fg-on-inverse */ background-color: #f1efe8; /* fill-inverse */ }
+.buoy-clipboard-paste:hover { background-color: #fff; /* fill-inverse-hover */ }
+.buoy-clipboard-paste:focus, .buoy-clipboard-text-button:focus, .buoy-clipboard-danger:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
+.buoy-clipboard-text-button { height: 32px; padding: 0 16px; border-radius: 16px; color: #fff; /* fg */ background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }
+.buoy-clipboard-text-button:hover { background-color: rgba(255, 255, 255, 0.2); /* fill-3 */ }
+/* no red in the palette for a button (design/colours): Clear is the main button there */
+.buoy-clipboard-danger { height: 32px; padding: 0 20px; border-radius: 16px; font-weight: 600; color: #000; /* fg-on-inverse */ background-color: #f1efe8; /* fill-inverse */ }
+.buoy-clipboard-danger:hover { background-color: #fff; /* fill-inverse-hover */ }
+.buoy-clipboard-confirm-head { spacing: 8px; }
+.buoy-clipboard-confirm-title { color: #fff; /* fg */ font-weight: 600; }
+.buoy-clipboard-confirm-text { color: rgba(255, 255, 255, 0.7); /* fg-muted */ font-size: 12px; }
+.buoy-clipboard-edit, .buoy-clipboard-name { padding: 6px 10px; border-radius: 10px; border: none; color: #fff; /* fg */ background-color: rgba(255, 255, 255, 0.12); /* fill-2 */ }
+.buoy-clipboard-edit:focus, .buoy-clipboard-name:focus { box-shadow: inset 0 0 0 2px st-transparentize(-st-accent-color, 0.2); }
+.buoy-clipboard-name StLabel.hint-text { color: rgba(255, 255, 255, 0.5); /* fg-subtle */ }
+
+/* ==== High contrast (design/colours "Tương phản cao") ======================================= */
+.buoy-hc .buoy-clipboard-search StLabel.hint-text { color: rgba(255, 255, 255, 0.7); /* fg-subtle */ }
+.buoy-hc .buoy-clipboard-header { color: rgba(255, 255, 255, 0.7); /* fg-subtle */ }
+.buoy-hc .buoy-clipboard-number { color: rgba(255, 255, 255, 0.7); /* fg-subtle */ }
+.buoy-hc .buoy-clipboard-name StLabel.hint-text { color: rgba(255, 255, 255, 0.7); /* fg-subtle */ }

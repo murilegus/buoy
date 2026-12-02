@@ -177,6 +177,15 @@ export default class BuoyExtension extends Extension {
         this._settings.connectObject('changed::dev-mode', devMode, this);
     }
 
+    /**
+     * For a source whose shortcut opens its tab (the Clipboard tab, FEATURES M5).
+     *
+     * @param {string} id  the tab
+     */
+    openTab(id) {
+        this._island?.openTab(id);
+    }
+
     // _active: every running module, {m, src, style} (src null without a source, style
     // null without a stylesheet.css); devtools.js reloadModule() swaps one entry
     _syncModules() {

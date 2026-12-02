@@ -150,6 +150,24 @@ export function keyOf(e) {
     return `text:${e.text}`;
 }
 
+/**
+ * An image's size from its PNG header (IHDR), without decoding it: every app that copies an
+ * image offers PNG (kit/model/clipboard.js imageMime).
+ *
+ * @param {*} head  the first 24 bytes or more (Uint8Array)
+ * @returns {?{width: number, height: number}} null for anything that is not a PNG
+ */
+export function pngSize(head) {
+    if (!(head instanceof Uint8Array) || head.length < 24)
+        return null;
+    const SIG = [137, 80, 78, 71, 13, 10, 26, 10];
+    if (SIG.some((b, i) => head[i] !== b) || String.fromCharCode(...head.slice(12, 16)) !== 'IHDR')
+        return null;
+    const u32 = i => head[i] * 2 ** 24 + (head[i + 1] << 16) + (head[i + 2] << 8) + head[i + 3];
+    const width = u32(16), height = u32(20);
+    return width && height ? {width, height} : null;
+}
+
 // --- the list ---------------------------------------------------------------------------------
 
 /**
@@ -395,7 +413,7 @@ export function titleOf(e) {
 export function subtitleOf(e, now) {
     if (e.pinned)
         return `Pinned · ${e.name ?? e.appName}`;
-    const dims = e.kind === 'image' && e.image ? `${e.image.width} × ${e.image.height}` : null;
+    const dims = e.kind === 'image' && e.image?.width ? `${e.image.width} × ${e.image.height}` : null;
     return [e.appName, dims, agoText(e.at, now)].filter(Boolean).join(' · ');
 }
 
@@ -409,7 +427,7 @@ export function factsOf(e, now) {
     const head = e.pinned ? ['Pinned', e.name] : [e.appName, agoWords(e.at, now)];
     let tail;
     if (e.kind === 'image')
-        tail = e.image ? [`${e.image.width} × ${e.image.height}`, sizeText(e.image.size)] : [];
+        tail = e.image ? [e.image.width ? `${e.image.width} × ${e.image.height}` : null, sizeText(e.image.size)] : [];
     else if (e.kind === 'files')
         tail = [`${e.uris.length} ${e.uris.length === 1 ? 'file' : 'files'}`];
     else

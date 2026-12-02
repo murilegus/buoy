@@ -4,11 +4,11 @@
  */
 export const KINDS = ['media', 'notification', 'progress', 'osd', 'input', 'power', 'device',
     'timer', 'ask', 'agent', 'attention', 'copied', 'phone', 'calendar', 'privacy', 'call',
-    'greeting', 'screen', 'bluetooth', 'usb', 'terminal', 'network', 'print'];
+    'greeting', 'screen', 'bluetooth', 'usb', 'terminal', 'network', 'print', 'clipboard'];
 
 export const PRIORITY = {
     media: 10, timer: 20, calendar: 25, progress: 30, print: 30, device: 35, bluetooth: 35, usb: 35, network: 35, agent: 35, power: 40,
-    copied: 45, attention: 50,
+    copied: 45, clipboard: 45, attention: 50,
     terminal: 50,   // a command that finished: waits for you as a window asking (design/compact)
     screen: 55,     // a recording or a share: before anything running, after the moments (design/compact)
     osd: 60, input: 60, notification: 70, phone: 75, ask: 90, call: 95,
@@ -16,7 +16,7 @@ export const PRIORITY = {
 };
 
 /** Feedback for your own action (SPEC §2e): minimal only, pill 1 for its ttl, never missed. */
-export const FEEDBACK = new Set(['osd', 'input', 'copied']);
+export const FEEDBACK = new Set(['osd', 'input', 'copied', 'clipboard']);
 
 const EIGHT_HOURS = 8 * 60 * 60 * 1000;
 

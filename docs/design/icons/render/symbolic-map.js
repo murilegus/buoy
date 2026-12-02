@@ -53,6 +53,15 @@ export const SYMBOLIC = {
     'shell-display-external-only': 'display',
     'audio-headphones': 'headphones',
     'audio-speakers': 'volume',
+    // the Clipboard tab (design/tabs "Tab Clipboard", 2026-12-02): kinds, search, row actions
+    'insert-link': 'link',
+    'color-select': 'palette',
+    'system-search': 'magnifier',
+    'zoom-in': 'magnifier-plus',
+    'view-pin': 'pin',
+    'view-unpin': 'pin-slash',
+    'document-edit': 'pencil',
+    'send-to': 'paper-plane',
     // downloads, copied, input
     'folder-download': 'arrow-down-to-line',
     'folder-open': 'folder-open',

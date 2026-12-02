@@ -127,11 +127,14 @@ eq(plan.plans.find(p => p.id === 'clock').planOnly, true,
     const mod = id => plan.modules.find(m => m.id === id);
     eq([mod('copied').keys, mod('copied').standalone, Boolean(mod('copied').sample)], [['copied-show-preview'], false, true],
         'Copied: Show what was copied, a sample, no pin');
-    eq([mod('clipboard').keys, mod('clipboard').standalone, mod('clipboard').sample], [[], true, null],
-        'Clipboard: only Pin to the strip');
+    eq([mod('clipboard').keys, mod('clipboard').standalone, mod('clipboard').sample], [['clipboard-history', 'clipboard-paused',
+        'clipboard-history-size', 'clipboard-keep', 'clipboard-save', 'clipboard-keep-on-close', 'clipboard-restore-after-paste',
+        'clipboard-excluded-apps', 'clipboard-keybind-open', 'clipboard-keybind-next', 'clipboard-keybind-previous',
+        'clipboard-keybind-pause'], true, null],
+    'Clipboard (M5): the history\'s keys, shortcuts, Pin to the strip; the import key placed apart (bookkeeping)');
     eq(mod('calendar').keys, ['calendar-meeting-alert', 'calendar-refresh'], 'Calendar: Meeting about to start, Refresh online calendars (FEATURES M4)');
     const hidden = planPrefs(order.filter(n => !['modules-calendar', 'modules-device', 'modules-clipboard'].includes(n) &&
-        !n.startsWith('calendar-')).map(name => ({name})));
+        !n.startsWith('calendar-') && !(n.startsWith('clipboard-') && n !== 'clipboard-import-now')).map(name => ({name})));
     eq(hidden.groups.map(g => g.id), ['live', 'feedback', 'bu'], 'a group with no module left (tabs) is not drawn');
 }
 eq([...Object.values(plan).flat()].includes('clock-defaults-applied'), false,
