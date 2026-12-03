@@ -20,6 +20,7 @@ khi đang có cuộc gọi; bấm ô điện thoại ở Home mở nó. Nội du
 
 - [Media](../media/index.vi.md) — thẻ như Home, chip cho nhiều player, nút và thanh luôn đủ.
 - [Thiết bị](../device/index.vi.md) — mỗi nhóm một cột (Máy này, Không dây, Đang cắm), "+N" khi nhiều.
+- Clipboard — ở dưới, "Tab Clipboard".
 
 ## Chi tiết sự kiện
 
@@ -41,3 +42,31 @@ khi đang có cuộc gọi; bấm ô điện thoại ở Home mở nó. Nội du
 - **Chấm màu**: chấm ở mỗi hàng của danh sách mang màu của lịch (`Color` của nguồn trong EDS), thay màu xám.
   **Chốt**
 
+## Tab Clipboard
+
+![Tab Clipboard: một link được chọn, một màu, tìm kiếm, tạm dừng và Xoá hỏi lại, pill khi đổi mục, lúc chưa có gì](images/clipboard.png)
+
+*Ethan, 2026-12-02 (mục M5 "Clipboard tab"): thay được các tính năng của Clipboard Indicator, cộng bốn cái
+lấy từ các trình quản lý clipboard khác (dán chữ trơn, nút theo loại, gửi sang điện thoại, giữ khi app
+đóng — cái cuối GNOME đã tự làm).*
+
+- **Bố cục**: hai cột như tab Lịch, cột trái 45 %. Trái: ô tìm (`fill-1`, bo 16) với Tạm dừng và Xoá
+  (tròn 32), rồi "Đã ghim" và "Gần đây"; mỗi hàng một ô 24 (icon loại trên `fill-2`, ô màu của chính
+  màu đó, ảnh thu nhỏ), một dòng chữ, app · bao lâu (`fg-muted`), số 1–9 bên phải (`fg-subtle`) cho
+  Ctrl+1…9. Hàng đang chọn `fill-2`. Phải: xem trước (`fill-1`, bo 16), một dòng thông tin, rồi Dán
+  (nút chính `fill-inverse`) và các nút tròn 30: Chép, Ghim/Bỏ ghim, Sửa, theo loại Mở (link) hay
+  Hiện trong Files (tệp), Gửi sang điện thoại (khi GSConnect có máy), Xoá. **Chốt**
+- **Loại**: chữ (kèm html nếu app có), link, màu (#rgb, rgb(), hsl(): ba nút chép hex / rgb / hsl,
+  xếp dọc), ảnh (xem lớn, bấm để mở cỡ thật), tệp (tên từng tệp). **Chốt**
+- **Bấm**: lần đầu chọn, bấm lại hàng đang chọn là dán. Dán: đặt clipboard, đóng island, bấm
+  Shift+Insert (Ctrl+Shift+Insert trong terminal) như Clipboard Indicator. Shift+Enter dán bản html:
+  GNOME chỉ giữ một kiểu mỗi lần Buoy đặt clipboard, nên Enter dán chữ trơn. **Chốt**
+- **Phím**: ↑↓ chọn · Enter dán · Ctrl+1…9 · Ctrl+C chép không dán · Ctrl+P ghim · Ctrl+E sửa ·
+  Delete xoá · gõ là tìm (không phân biệt hoa thường và dấu, chữ khớp in đậm) · Esc lùi một bước
+  (sửa, câu hỏi, ô tìm) rồi đóng. Ctrl+F9 mở tab, Ctrl+F11/F12 đổi qua lại các mục (pill 1,5 s như
+  "Đã chép", "3 / 24"), Ctrl+F8 tạm dừng; đổi được trong prefs. **Chốt**
+- **Xoá hết** hỏi lại ở cột phải, mục ghim giữ nguyên; nút Xoá màu kem như nút chính (bảng màu không
+  có đỏ cho nút). **Sửa** cũng ở cột phải: chữ, và tên cho mục đã ghim. **Chốt**
+- **Không lưu**: bí mật của trình quản lý mật khẩu, app loại trừ, lúc tạm dừng (hàng mờ). Trong bộ
+  nhớ; mục ghim lưu trong `~/.cache/buoy/clipboard` (prefs: không, mục ghim, tất cả). Nhập lịch sử
+  của Clipboard Indicator một lần từ prefs. **Chốt**

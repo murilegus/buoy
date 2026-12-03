@@ -311,7 +311,79 @@
     <key name="modules-clipboard" type="b">
       <default>true</default>
       <summary>Clipboard</summary>
-      <description>The Clipboard tab, in the strip's slot unless another is chosen.</description>
+      <description>What you copied, to search, pin and paste again; in the strip's slot unless another is chosen.</description>
+    </key>
+    <key name="clipboard-history" type="b">
+      <default>true</default>
+      <summary>Keep a history</summary>
+      <description>What you copy is kept in the Clipboard tab, in memory. Password managers' secrets never are.</description>
+    </key>
+    <key name="clipboard-paused" type="b">
+      <default>false</default>
+      <summary>Paused</summary>
+      <description>Nothing new is kept until you resume.</description>
+    </key>
+    <key name="clipboard-history-size" type="i">
+      <range min="10" max="500"/>
+      <default>50</default>
+      <summary>Items to keep</summary>
+      <description>Pinned items do not count.</description>
+    </key>
+    <key name="clipboard-keep" type="s">
+      <choices>
+        <choice value="hour"/>
+        <choice value="day"/>
+        <choice value="week"/>
+        <choice value="forever"/>
+      </choices>
+      <default>'forever'</default>
+      <summary>Keep for</summary>
+      <description>Older items go; pinned ones stay.</description>
+    </key>
+    <key name="clipboard-save" type="s">
+      <choices>
+        <choice value="off"/>
+        <choice value="pinned"/>
+        <choice value="all"/>
+      </choices>
+      <default>'pinned'</default>
+      <summary>Save to disk</summary>
+      <description>In ~/.cache/buoy/clipboard, so items stay after you log out.</description>
+    </key>
+    <key name="clipboard-restore-after-paste" type="b">
+      <default>false</default>
+      <summary>Restore the clipboard after pasting</summary>
+      <description>Pasting an older item leaves the clipboard as it was.</description>
+    </key>
+    <key name="clipboard-excluded-apps" type="as">
+      <default>[]</default>
+      <summary>Excluded apps</summary>
+      <description>Nothing copied in these apps is kept.</description>
+    </key>
+    <key name="clipboard-keybind-open" type="as">
+      <default><![CDATA[['<Control>F9']]]></default>
+      <summary>Open the Clipboard tab</summary>
+      <description>Type to search · Enter pastes · Esc closes</description>
+    </key>
+    <key name="clipboard-keybind-next" type="as">
+      <default><![CDATA[['<Control>F12']]]></default>
+      <summary>Next item</summary>
+      <description>The next older item becomes the clipboard.</description>
+    </key>
+    <key name="clipboard-keybind-previous" type="as">
+      <default><![CDATA[['<Control>F11']]]></default>
+      <summary>Previous item</summary>
+      <description>The next newer item becomes the clipboard.</description>
+    </key>
+    <key name="clipboard-keybind-pause" type="as">
+      <default><![CDATA[['<Control>F8']]]></default>
+      <summary>Pause or resume</summary>
+      <description>Nothing is kept while paused.</description>
+    </key>
+    <key name="clipboard-import-now" type="x">
+      <default>0</default>
+      <summary>Import from Clipboard Indicator</summary>
+      <description>Bookkeeping: prefs asks Buoy to read Clipboard Indicator's history once (milliseconds since the epoch).</description>
     </key>
     <key name="modules-clock" type="b">
       <default>true</default>

@@ -133,7 +133,7 @@ ActivityKit" path).
 
 MPRIS → media · LauncherEntry → progress · MessageTray → notification · OSD → osd ·
 UPower / Bluetooth / Gvc / GUdev / Keymap → power, device, hud · Mutter urgent → attention ·
-Selection → copied · GSConnect notifications → phone · D-Bus API → anything else.
+Selection → copied, clipboard (a step through the history, Ctrl+F11/F12) · GSConnect notifications → phone · D-Bus API → anything else.
 
 ## 5. Rules
 

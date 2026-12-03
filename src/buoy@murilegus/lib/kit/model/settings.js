@@ -67,6 +67,7 @@ export const PLACES = {
     'timer-last': null,             // bookkeeping: the length last started
     'dock-defaults-applied': null,  // bookkeeping: GNOME_DOCK defaults written once
     'weather-defaults-applied': null, // bookkeeping: GNOME_WEATHER defaults written once
+    'clipboard-import-now': null,   // prefs' Import from Clipboard Indicator button asks, Buoy reads
 };
 
 // Keys shown inside another key's row (an expander under it), and the parent's value
@@ -221,6 +222,8 @@ export const CHOICE_LABELS = {
     'greeting-holidays': {auto: 'Local and global', global: 'Global', off: 'Off'},
     'greeting-style': {expanded: 'Expanded', minimal: 'In the pill', off: 'Off'},
     'cluster-contrast': {'auto': 'Automatic', 'dark-text': 'Dark', 'light-text': 'Light'},
+    'clipboard-keep': {hour: 'An Hour', day: 'A Day', week: 'A Week', forever: 'Until Cleared'},
+    'clipboard-save': {off: 'Never', pinned: 'Pinned Items', all: 'Everything'},
     'idle-content': {'auto': 'Automatic', 'none': 'Nothing', 'clock': 'Clock', 'weather': 'Weather', 'calendar': 'Next Event', 'power': 'Battery', 'mascot': 'Bu\'s Eyes'},
     'idle-clock-style': {
         'icon-text': 'Icon & text', 'icon-time': 'Icon & time', 'icon': 'Icon', 'text': 'Text', 'time': 'Time',

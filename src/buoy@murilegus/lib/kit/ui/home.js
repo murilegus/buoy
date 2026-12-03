@@ -105,8 +105,9 @@ class BodyView extends St.BoxLayout {
  *   standalone  a module's tab.js, built on first selection (slot / ⋯ / pinned)
  *
  * A tab.js export is a class: `new Tab({close, width, height})` → {actor, destroy(),
- * update?(activities), back?()}; `width`, `height`: the body's room under the strip; `back()`
- * (‹ or Esc) leaves a page of the tab's own and says true, false when it has none;
+ * update?(activities), back?(), key?(ev)}; `width`, `height`: the body's room under the strip; `back()`
+ * (‹ or Esc) leaves a page of the tab's own and says true, false when it has none; `key(ev)`
+ * takes a key before the island does (Home.key);
  * a kind tab's `update` gets its kind's visible activities, at once and on every change.
  * `close()` closes the island: a tab calls it after an action that brings a window up
  * (open a file, focus an app), as a notification goes once it is clicked (2026-11-06,
@@ -374,6 +375,21 @@ export class Home {
         this._setBody(body);
         slideIn(body, -LIST_SHIFT, 'move', FADES.in.ms);   // back: from the left
         return true;
+    }
+
+    /**
+     * A key while the island holds the keyboard, offered first to the shown tab.js's `key(ev)`
+     * (the Clipboard tab: ↑/↓, Enter, typing to search; FEATURES M5). Esc is never offered: it
+     * goes to back().
+     *
+     * @param {Clutter.Event} ev
+     * @returns {boolean|string} true: the tab took it; 'pass': let it reach the actor with the
+     *   key focus (an entry's own keys); false: the island's own (←/→ walks the tabs)
+     */
+    key(ev) {
+        if (this._gone || this._menu || this._current === HOME)
+            return false;
+        return this._tabs.get(this._current)?.key?.(ev) ?? false;
     }
 
     /**

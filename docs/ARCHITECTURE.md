@@ -121,7 +121,7 @@ GNOME's. `tests/palette.test.js` fails on a non-role colour or a wrong role. Hig
 |---|---|---|
 | **source module** | `kinds`, `source.js`, `adapter.js`; optional `tab.js`, `apps/` | media, hud, progress, agent (asks via the kit's `ask`), copied |
 | **idle plan** | `idle.js` (may also be a source module: calendar) | clock, weather, calendar, mascot |
-| **standalone tab** | `tab.js` only, `kinds: []`; never surfaces activities | launcher; a feedback-only module's tab (`clipboard`, SPEC §2b) |
+| **standalone tab** | `tab.js` only, `kinds: []`; never surfaces activities | launcher; a feedback-only module's tab (`clipboard`: its source keeps the history, its one kind `clipboard` is feedback, SPEC §2b) |
 
 v0.1 modules: `media`, `hud`, `home`, `progress`, `copied` and `clipboard` (two switches,
 2026-11-07, Ethan), `input`, `agent`; stubs `notification`, `timer` so their tabs show
@@ -273,6 +273,7 @@ Planned keys are listed too; the schema holds landed ones. Every key applies at 
 | `mascot-rest-after` | i | seconds without input before a moving Bu holds still, 10–600, default 60; the kit's; Island → Pill (2026-11-07) |
 | `activity-linger` | s | `5m` \| `10m` \| `20m` \| `30m`, default `5m`: how long a `linger` activity (paused player, agent done or waiting) stays without news, and a permission prompt waits before Deny (SPEC §2, 2026-11-07, Ethan); Island → Pill |
 | `notification-replace-banners` | — | by notification (NOTIFICATIONS.md §9): banners become pills, default `true`; off, GNOME's own (2026-11-07) |
+| `clipboard-history`, `-paused`, `-history-size`, `-keep`, `-save`, `-restore-after-paste`, `-excluded-apps`, `-keybind-open`, `-keybind-next`, `-keybind-previous`, `-keybind-pause`; bookkeeping `-import-now` | — | by clipboard (SPEC §6b item 9, 2026-12-02): history on, 50 items, kept until cleared, pinned items on disk; Ctrl+F9 / F12 / F11 / F8 |
 | `agent-quiet-focused` | — | by agent (CODING-AGENTS.md §9): no jump open while the session's terminal is focused, default `true`. Hooks installed or not: `~/.claude/settings.json` |
 | `privacy-dot` | — | by privacy (INDICATORS "Privacy dot", 2026-11-14): `pill` (default) the dot, GNOME's camera, microphone, remote-access icons and recording/sharing buttons hidden; `system` GNOME's only; `both` |
 | per-module keys | — | declared by the module |

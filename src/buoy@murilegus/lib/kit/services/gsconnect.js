@@ -196,6 +196,30 @@ export class Phones {
         return out;
     }
 
+    /**
+     * Send to the first connected phone that can take it (GSConnect's share plugin,
+     * service/plugins/share.js: shareText s, shareUri s, shareFile (sb) — the path and whether to
+     * open it there): the Clipboard tab's Send to Phone (FEATURES M5).
+     *
+     * @param {string} action  'shareText' | 'shareUri' | 'shareFile'
+     * @param {GLib.Variant} param
+     * @returns {boolean} handed to GSConnect
+     */
+    share(action, param) {
+        for (const {proxy, actions} of this._devices.values()) {
+            if (proxy?.Connected && actions?.has_action(action)) {
+                actions.activate_action(action, param);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** @returns {boolean} a connected phone takes text (share plugin on) */
+    canShare() {
+        return [...this._devices.values()].some(({proxy, actions}) => proxy?.Connected === true && actions?.has_action('shareText'));
+    }
+
     /** @param {string} id  a phone's Id: it rings, even silenced (GSConnect's findmyphone `ring`) */
     ring(id) {
         for (const {proxy, actions} of this._devices.values()) {

@@ -403,7 +403,7 @@ export default class BuoyPreferences extends ExtensionPreferences {
         const name = k.get_name();
         const title = k.get_summary(), subtitle = k.get_description();
         const type = k.get_value_type().dup_string();
-        if (name.startsWith('keybind-'))
+        if (name.startsWith('keybind-') || name.includes('-keybind-'))
             return this._shortcutRow(k);
         if (name === 'daypart-starts')
             return this._daypartRow(k);
@@ -441,6 +441,8 @@ export default class BuoyPreferences extends ExtensionPreferences {
             return this._birthdayRow(k);
         if (type === 'as' && name.endsWith('-folders'))
             return this._folderList(k);
+        if (type === 'as' && name.endsWith('-apps'))
+            return this._appRows(k);
         throw new Error(`prefs.js has no row for ${name} (${type})`);
     }
 
@@ -1104,6 +1106,8 @@ export default class BuoyPreferences extends ExtensionPreferences {
             row.add_row(this._accountsRow());
         if (m.id === 'phone')
             row.add_row(this._phoneRow());
+        if (m.id === 'clipboard')
+            row.add_row(this._importRow());
         if (m.standalone)
             row.add_row(this._pinRow(m.id));
         if (m.sample) {
@@ -1559,6 +1563,58 @@ export default class BuoyPreferences extends ExtensionPreferences {
         row.add_row(add);
         this._ids.push(this._settings.connect(`changed::${name}`, sync));
         sync();
+        return row;
+    }
+
+    // clipboard-excluded-apps (FEATURES M5): the apps list of the Apps page as rows inside a
+    // module's row — an expander, one row per app with a remove button, an entry to add one
+    _appRows(k) {
+        const name = k.get_name();
+        const expander = textRow(Adw.ExpanderRow, {title: k.get_summary(), subtitle: k.get_description()});
+        const entry = new Adw.EntryRow({title: 'Add an app (name or desktop id)', show_apply_button: true});
+        entry.connect('apply', () => {
+            const text = entry.text.trim();
+            if (text)
+                this._settings.set_strv(name, addApp(this._settings.get_strv(name), slugOf(text)));
+            entry.text = '';
+        });
+        let rows = [];
+        const sync = () => {
+            for (const r of rows)
+                expander.remove(r);
+            rows = this._settings.get_strv(name).map(slug => {
+                const row = new Adw.ActionRow({title: slug});
+                const remove = new Gtk.Button({
+                    icon_name: 'list-remove-symbolic', valign: Gtk.Align.CENTER,
+                    tooltip_text: 'Remove', css_classes: ['flat'],
+                });
+                remove.update_property([Gtk.AccessibleProperty.LABEL], [`Remove ${slug}`]);
+                remove.connect('clicked', () => this._settings.set_strv(name,
+                    this._settings.get_strv(name).filter(s => s !== slug)));
+                row.add_suffix(remove);
+                expander.add_row(row);
+                return row;
+            });
+            expander.subtitle = rows.length ? rows.map(r => r.title).join(', ') : k.get_description();
+            expander.remove(entry);
+            expander.add_row(entry);
+        };
+        expander.add_row(entry);
+        this._ids.push(this._settings.connect(`changed::${name}`, sync));
+        sync();
+        return expander;
+    }
+
+    // Import from Clipboard Indicator (FEATURES M5): its history once, read by Buoy in the Shell
+    // (`clipboard-import-now`, as the weather's refresh); offered only when its file is there
+    _importRow() {
+        const registry = GLib.build_filenamev([GLib.get_user_cache_dir(), 'clipboard-indicator@tudmotu.com', 'registry.txt']);
+        const row = new Adw.ButtonRow({title: 'Import from Clipboard Indicator', start_icon_name: 'document-open-symbolic'});
+        row.sensitive = GLib.file_test(registry, GLib.FileTest.EXISTS);
+        row.connect('activated', () => {
+            this._settings.set_int64('clipboard-import-now', Date.now());
+            this._toast('Its history is now in the Clipboard tab');
+        });
         return row;
     }
 

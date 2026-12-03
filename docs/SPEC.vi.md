@@ -641,11 +641,18 @@ Mỗi mục dưới đây được quyết đầy đủ trên trang thiết kế
    ~/.zshrc hoặc ~/.bashrc, cài từ prefs; file trong `$XDG_RUNTIME_DIR` chỉ đọc khi thông báo tới).
 7. **privacy / recording** — các chấm, quay và chia sẻ màn hình, "In a call" (§2a-ii).
 8. **several pills** — §2c.
-9. **clipboard** — feedback copied (§2e) và, với `clipboard-history`, tab Clipboard (M5): chữ, link,
-   màu, ảnh (`St.Clipboard.get_content`); tìm, ghim, xoá, xoá hết, 1–9 để dán; một hàng đặt
-   clipboard, đóng island và dán (Ctrl+V bằng bàn phím ảo của Clutter, Ctrl+Shift+V trong terminal);
-   bỏ qua `x-kde-passwordManagerHint`, một công tắc tạm dừng, app loại trừ, giới hạn cỡ và số lượng;
-   trong bộ nhớ, chỉ lưu dưới `~/.cache/buoy/` nếu được chọn.
+9. **clipboard** (2026-12-02, Ethan; design/tabs "Tab Clipboard": các tính năng của Clipboard
+   Indicator) — feedback copied (§2e) và, với `clipboard-history` (mặc định bật, Ethan 2026-12-03),
+   tab Clipboard: chữ (kèm
+   html), link, màu, ảnh, tệp; tìm không phân biệt hoa thường và dấu, ghim có tên, sửa, xoá, Xoá hết
+   có hỏi lại (mục ghim giữ), Ctrl+1–9 để dán; Dán đặt clipboard, đóng island và bấm Shift+Insert
+   (Ctrl+Shift+Insert trong terminal) bằng bàn phím ảo của Clutter, như Clipboard Indicator;
+   Shift+Enter dán bản html (mỗi lần đặt một mimetype: St.Clipboard); theo loại có Mở, Hiện trong
+   Files, Gửi sang điện thoại (GSConnect), màu dạng hex / rgb / hsl. Ctrl+F9 mở tab, Ctrl+F11/F12
+   đổi qua lại các mục có pill, Ctrl+F8 tạm dừng. Bỏ qua `x-kde-passwordManagerHint`, app loại trừ,
+   lúc tạm dừng; giới hạn cỡ, số lượng và thời gian; trong bộ nhớ, mục ghim (hay tất cả,
+   `clipboard-save`) trong `~/.cache/buoy/clipboard`; nhập lịch sử của Clipboard Indicator một lần từ
+   prefs. Giữ clipboard khi app đóng là việc của mutter (core/meta-clipboard-manager.c).
 10. **Sound tab** (2026-11-05, Ethan) — một tab độc lập: mỗi app đang phát với âm lượng riêng, và
     thiết bị đầu ra, từ `ui/status/volume.js` `getMixerControl`.
 11. **greeting** (FEATURES M4; lần chạy đầu và What's new là mục 5) — §2d, GREETING.md.

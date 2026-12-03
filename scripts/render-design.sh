@@ -108,6 +108,7 @@ r compact/render/print.js compact/images/print
 r compact/render/call.js compact/images/call
 r expanded/render/greeting.js expanded/images/greeting
 r tabs/render/event.js tabs/images/event
+r tabs/render/clipboard.js tabs/images/clipboard
 
 # motion
 for m in curves compact expanded tabs; do r motion/render/motion.js motion/images/$m $m; done

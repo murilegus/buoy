@@ -15,7 +15,7 @@ import {TYPE_ENTRY} from './present/compact.js';
 import {planCompact, planExpanded, planMissed} from '../model/presentation.js';
 import {ALERT_MS, ALERT_TURN_MS, pillWindow} from '../model/stack.js';
 import {HOLD} from '../model/mascot.js';
-import {planStrip, pressTarget} from '../model/tabs.js';
+import {findTab, planStrip, pressTarget} from '../model/tabs.js';
 import {Presence} from '../services/presence.js';
 import {actionForKey, step} from '../model/keys.js';
 
@@ -867,6 +867,35 @@ export class Island {
 
     // --- keyboard (SPEC §2c) ---------------------------------------------------------
 
+    /**
+     * A module's shortcut opens its tab (the Clipboard tab's Ctrl+F9, FEATURES M5): the island
+     * takes the keyboard and opens on that tab; pressed again while it shows, it closes. Open on
+     * Home or another tab, it switches. A standalone tab from ⋯ becomes the slot's, as choosing
+     * it there does.
+     *
+     * @param {string} id  the tab
+     */
+    openTab(id) {
+        if (this._destroyed || !this.actor.visible || Main.modalCount > (this._grab ? 1 : 0))
+            return;
+        if (this._open) {
+            if (this._home && this._home.current !== id)
+                this._home.select(id);
+            else
+                this._close();
+            return;
+        }
+        const strip = this._strip();
+        const tab = findTab(strip, id);
+        if (!tab)
+            return;
+        if (tab.type === 'standalone' && !strip.tabs.some(t => t.id === id) && strip.slot?.id !== id)
+            this.tabs.onSlot?.(id);
+        const pill = this._pills[0];
+        if (pill)
+            this._openPill(pill, 'user', id);
+    }
+
     /** `keybind-focus` (Super+B): take the keyboard, or let it go. */
     toggleKeyboard() {
         if (this._destroyed || !this.actor.visible)
@@ -1025,6 +1054,14 @@ export class Island {
                 return Clutter.EVENT_PROPAGATE;
             this._letGo();
             return Clutter.EVENT_STOP;
+        }
+        // the shown tab.js first (the Clipboard tab: ↑/↓, Enter, typing to search)
+        if (this._open && this._home && sym !== Clutter.KEY_Escape) {
+            const took = this._home.key(ev);
+            if (took === true)
+                return Clutter.EVENT_STOP;
+            if (took === 'pass')
+                return Clutter.EVENT_PROPAGATE;
         }
         if (sym === Clutter.KEY_Escape) {
             if (this._home?.back())
