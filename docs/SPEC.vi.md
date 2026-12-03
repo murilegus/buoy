@@ -642,7 +642,8 @@ Mỗi mục dưới đây được quyết đầy đủ trên trang thiết kế
 7. **privacy / recording** — các chấm, quay và chia sẻ màn hình, "In a call" (§2a-ii).
 8. **several pills** — §2c.
 9. **clipboard** (2026-12-02, Ethan; design/tabs "Tab Clipboard": các tính năng của Clipboard
-   Indicator) — feedback copied (§2e) và, với `clipboard-history` (bật), tab Clipboard: chữ (kèm
+   Indicator) — feedback copied (§2e) và, với `clipboard-history` (mặc định bật, Ethan 2026-12-03),
+   tab Clipboard: chữ (kèm
    html), link, màu, ảnh, tệp; tìm không phân biệt hoa thường và dấu, ghim có tên, sửa, xoá, Xoá hết
    có hỏi lại (mục ghim giữ), Ctrl+1–9 để dán; Dán đặt clipboard, đóng island và bấm Shift+Insert
    (Ctrl+Shift+Insert trong terminal) bằng bàn phím ảo của Clutter, như Clipboard Indicator;

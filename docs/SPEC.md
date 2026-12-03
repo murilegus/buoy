@@ -626,7 +626,8 @@ Each item below is decided in full on its design page; here, what it is and wher
 7. **privacy / recording** — the dots, recording and sharing, "In a call" (§2a-ii).
 8. **several pills** — §2c.
 9. **clipboard** (2026-12-02, Ethan; design/tabs "Clipboard tab": Clipboard Indicator's features) —
-   the copied feedback (§2e) and, with `clipboard-history` (on), the Clipboard tab: text (with its
+   the copied feedback (§2e) and, with `clipboard-history` (on by default, Ethan 2026-12-03), the
+   Clipboard tab: text (with its
    html), links, colours, images, files; search ignoring case and marks, pins with a name, edit,
    delete, Clear asking first (pins stay), Ctrl+1–9 to paste; Paste sets the clipboard, closes the
    island and presses Shift+Insert (Ctrl+Shift+Insert in a terminal) on Clutter's virtual keyboard,
