@@ -10,7 +10,7 @@ import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension
 import {outputMoving} from '../../kit/services/audio.js';
 import {listNames, readText} from '../../kit/services/files.js';
 import {Source} from '../../kit/services/source.js';
-import {isFnLockLed, ledOn} from './adapter.js';
+import {isFnLockLed, ledOn, replacesOsd} from './adapter.js';
 
 const ID = 'hud';
 
@@ -27,7 +27,8 @@ const STORM = 20;           // more wake-ups than this in a second: the watch gi
  * but showAll goes straight to the private _showOsdWindow, so both public entries are
  * overridden.
  * With `hud-replace-osd` on it surfaces one feedback pill and the stock window stays
- * hidden; off, GNOME's own shows and nothing lands here. Caps Lock and Num Lock have
+ * hidden; off, GNOME's own shows and nothing lands here. While a fullscreen window hides
+ * the island (stack.unseen) GNOME's own shows too: its OsdWindow sits over the window. Caps Lock and Num Lock have
  * no OSD in GNOME: Buoy watches the keymap's `state-changed` (clutter-keymap.c), as
  * ui/shellEntry.js CapsLockWarning does. Fn Lock neither: where the kernel driver
  * exposes it as an LED `*::fnlock` with brightness_hw_changed (ideapad-laptop, from its
@@ -162,7 +163,9 @@ export class OsdSource extends Source {
     }
 
     _replacing() {
-        return this._stack !== null && this._settings?.get_boolean('hud-replace-osd') !== false;
+        // asked on every OSD: the island's visibility is read then, nothing is watched
+        return this._stack !== null &&
+            replacesOsd(this._settings?.get_boolean('hud-replace-osd'), this._stack.unseen);
     }
 
     _osd(icon, label, levels) {
