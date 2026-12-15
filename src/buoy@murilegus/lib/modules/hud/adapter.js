@@ -112,6 +112,21 @@ export function ledOn(text) {
     return Number.isNaN(n) ? null : n > 0;
 }
 
+/**
+ * Whether the pill takes GNOME's OSD (SPEC §2e): `hud-replace-osd` on and the island on
+ * screen. A fullscreen window hides the island with the bar (top chrome with
+ * trackFullscreen, ui/layout.js _updateActorVisibility), but not GNOME's OSD, which lives
+ * in Main.uiGroup above the windows (ui/osdWindow.js OsdWindow): then GNOME's own shows,
+ * so a key still says what it changed (Ethan, 2026-12-15).
+ *
+ * @param {?boolean} replace  the `hud-replace-osd` setting (null/undefined: no settings, on)
+ * @param {boolean} unseen    the island hidden (stack.unseen)
+ * @returns {boolean}
+ */
+export function replacesOsd(replace, unseen) {
+    return replace !== false && !unseen;
+}
+
 const hasLevel = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
 export default {
