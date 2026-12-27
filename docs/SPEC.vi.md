@@ -166,7 +166,7 @@ Luật:
 - **Fullscreen** (2026-11-03): island ẩn cùng thanh trên màn hình đó (`trackFullscreen`; hiện lại
   trong Overview) và đóng. Khi ẩn, không gì mở hay alert; cái kết thúc tính là nhỡ (hổ phách), ask
   chưa trả lời bật đèn đỏ; hiện lại thì ask hay transient đang ở đầu mở như mới. Super+B không làm
-  gì khi ẩn.
+  gì khi ẩn. OSD của GNOME hiện thay cho pill hud (§2e).
 - **Vắng mặt và Không làm phiền** (2026-11-13): cái kết thúc khi vắng (phiên idle sau `idle-delay`)
   hoặc trong DND cũng tính là nhỡ (`stack.setAway`); alert và ask vẫn tới island, island giữ một
   card critical hoặc một ask tới khi bạn quay lại. Màn hình khoá disable Buoy (không có
@@ -407,6 +407,8 @@ tiếp khi vẫn giữ Super dời thêm một bước trong danh sách gần đ
 
 **hud = mọi OSD của GNOME** ("Volume & keys"; sự kiện phần cứng là `device` / `power`): tất cả đi
 qua `Main.osdWindowManager` `show` / `showAll`, bị ghi đè khi `hud-replace-osd` bật.
+- Fullscreen (2026-12-15, Ethan): khi island ẩn (§2), OSD của GNOME hiện, đè lên cửa sổ, để phím
+  âm lượng và độ sáng vẫn cho thấy mức; các flash khoá riêng của Buoy thì không.
 - Mức — icon + thanh + phần trăm (`72%`, `130%` khi khuếch đại): âm lượng (gsd gọi tên một đầu ra
   ngoài: "Headphones"), micro, độ sáng, đèn bàn phím (phím và Fn của firmware qua UPower
   `BrightnessChangedWithSource`), phím pin. Tắt tiếng: icon tắt tiếng, thanh và số mờ đi.

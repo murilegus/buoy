@@ -1,5 +1,5 @@
 // Run: gjs -m tests/hud.test.js   (no Shell needed; adapters are pure)
-import adapter, {TTL, family, isFnLockLed, isMuted, ledOn, percent, panelFor} from '../src/buoy@murilegus/lib/modules/hud/adapter.js';
+import adapter, {TTL, family, isFnLockLed, isMuted, ledOn, percent, panelFor, replacesOsd} from '../src/buoy@murilegus/lib/modules/hud/adapter.js';
 import {planMinimal, planCompact} from '../src/buoy@murilegus/lib/kit/model/presentation.js';
 import {validate} from '../src/buoy@murilegus/lib/kit/model/activity.js';
 
@@ -10,6 +10,14 @@ function eq(actual, expected, msg) {
 }
 
 const osd = (iconName, level = null, extra = {}) => adapter.osd({id: 'hud', iconName, level, maxLevel: 1, ...extra}, null);
+
+// --- who shows the OSD: the pill, or GNOME's own while fullscreen hides the island -----------
+eq(replacesOsd(true, false), true, 'switch on, island seen: the pill');
+eq(replacesOsd(true, true), false, 'switch on, island hidden by fullscreen: GNOME\'s OSD');
+eq(replacesOsd(false, false), false, 'switch off: GNOME\'s OSD');
+eq(replacesOsd(false, true), false, 'switch off and fullscreen: GNOME\'s OSD');
+eq(replacesOsd(undefined, false), true, 'no settings: the pill (switch defaults on)');
+eq(replacesOsd(null, true), false, 'no settings, fullscreen: GNOME\'s OSD');
 
 // --- families by icon (gsd-media-keys, Shell volume.js / brightnessManager.js) ------------
 eq(family('audio-volume-medium-symbolic'), 'volume', 'speaker volume');

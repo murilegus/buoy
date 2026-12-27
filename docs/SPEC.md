@@ -169,7 +169,7 @@ Rules:
 - **Fullscreen** (2026-11-03): the island hides with the bar on that monitor (`trackFullscreen`;
   back in the Overview) and closes. Hidden, nothing opens or alerts; what ends counts as missed
   (amber), an unanswered ask lights red; back on screen an ask or transient on top opens as if new.
-  Super+B does nothing while hidden.
+  Super+B does nothing while hidden. GNOME's own OSD shows in place of the hud pill (§2e).
 - **Away and Do Not Disturb** (2026-11-13): what ends while away (session idle after `idle-delay`)
   or in DND counts as missed too (`stack.setAway`); alerts and asks still reach the island, which
   keeps a critical card or an ask for your return. The lock screen disables Buoy (no
@@ -402,6 +402,8 @@ with Super held moves one along the recent list. Off: GNOME's list.
 
 **hud = every GNOME OSD** ("Volume & keys"; hardware events are `device` / `power`): all go through
 `Main.osdWindowManager` `show` / `showAll`, overridden while `hud-replace-osd` is on.
+- Fullscreen (2026-12-15, Ethan): while the island is hidden (§2) GNOME's own OSD shows, over the
+  window, so volume and brightness keys still show their level; Buoy's own lock flashes do not.
 - Levels — icon + bar + percentage (`72%`, `130%` amplified): volume (gsd names an external output:
   "Headphones"), microphone, brightness, keyboard backlight (keys and firmware Fn via UPower
   `BrightnessChangedWithSource`), the battery key. Muted: muted icon, bar and number dimmed.
