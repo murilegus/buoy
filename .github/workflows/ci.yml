@@ -22,7 +22,11 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # Downloads pnpm itself: pnpm/action-setup runs npm, which this container does not have.
+      # The install is its own step below, from the cached store.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          install: false
 
       # eslint-config-gnome is a git dependency on gitlab.gnome.org; with the store cached
       # by lockfile, an outage there no longer fails CI (only a lockfile change fetches).
